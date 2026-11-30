@@ -189,6 +189,8 @@ Output](#understanding-metrics-and-table-output)).
 | [Goose](https://github.com/aardappel/goose) | `goose` | check, build | ✓ | 2 |
 | [Hare](https://harelang.org/) | `hare` | check, build | – | 2 |
 | [Hylo](https://www.hylo-lang.org/) | `hc` | check, build | ✓ | 2 |
+| [Lean](https://lean-lang.org/) | `lean` | check, build | – | 2 |
+| [Mojo](https://www.modulo-lang.org/) | `mojo` | build | – | 2 |
 | [Nim](https://nim-lang.org/) | `nim` | check, build | ✓ | 2 |
 | [Odin](https://odin-lang.org/) | `odin` | check, build | ✓ | 2 |
 | [Pareas](https://github.com/Snektron/pareas) | `pareas` | check, build | – | 2 |
@@ -242,8 +244,8 @@ Output](#understanding-metrics-and-table-output)).
   Pascal, `ghc` for Haskell, `gfortran` for Fortran, `guild` for
   Guile, `luajit` for Lua, `chez` for Scheme,
   `lisp`/`sbcl`/`commonlisp` for Common-Lisp, `erl` for Erlang,
-  `ex`/`exs` for Elixir, `pl` for Perl, and `node`/`js` for
-  JavaScript).
+  `ex`/`exs` for Elixir, `pl` for Perl, `lean4` for Lean, and `node`/`js`
+  for JavaScript).
 - When `rustup` is available, Rust is benchmarked on both the `stable`
   and `nightly` channels. Note that this switches your `rustup`
   default toolchain while the benchmark runs.

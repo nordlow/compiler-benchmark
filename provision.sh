@@ -14,7 +14,7 @@ show_help() {
     echo "  --help              Show this help message."
     echo ""
     echo "Available Language Keys:"
-    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx"
+    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean"
     echo ""
     echo "Examples:"
     echo "  $0 --languages=all"
@@ -659,5 +659,16 @@ fi
 if should_install "moonbit" || should_install "moon"; then
     echo ">> Installing MoonBit toolchain..."
     curl -fsSL https://cli.moonbitlang.com/install/unix.sh | sh
+fi
+
+# Lean (lean / elan)
+if should_install "lean" || should_install "elan"; then
+    echo ">> Checking Lean..."
+    if ! command -v lean &>/dev/null; then
+        curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/stable
+        # shellcheck disable=SC109
+        . "${HOME}/.elan/env"
+        hash -r
+    fi
 fi
 

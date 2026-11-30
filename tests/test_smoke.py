@@ -114,6 +114,21 @@ class SmokeIntegrationTestCase(unittest.TestCase):
                 found = bool(re.search(cell_pattern, readme))
             self.assertTrue(found, f"Language '{lang_name}' is registered in code but missing from README.md tables")
 
+    def test_lean_language_support(self):
+        """Test Lean language registration and benchmark configuration."""
+        import cbench_pkg.types
+        import cbench_pkg.cli  # noqa: F401
+        spec = cbench_pkg.types.lang_support('Lean')
+        self.assertEqual(str(spec.name), 'Lean')
+        self.assertEqual([str(e) for e in spec.exes], ['lean'])
+        self.assertEqual(str(spec.extension), 'lean')
+        self.assertEqual(str(spec.int_type), 'Int')
+        self.assertIn('check', spec.ops)
+        self.assertIn('build', spec.ops)
+        self.assertEqual(tuple(spec.templated_variants), (False,))
+        self.assertEqual(tuple(spec.aliases), ('lean4',))
+        self.assertEqual(spec.tier, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
