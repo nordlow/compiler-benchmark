@@ -664,11 +664,22 @@ fi
 # Lean (lean / elan)
 if should_install "lean" || should_install "elan"; then
     echo ">> Checking Lean..."
-    if ! command -v lean &>/dev/null; then
-        curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain stable
-        # shellcheck disable=SC109
-        . "${HOME}/.elan/env"
-        hash -r
+    if [ "$OS" == "arch" ]; then
+        if command -v paru &> /dev/null; then
+            paru -S --needed lean
+        elif command -v yay &> /dev/null; then
+            yay -S --needed lean
+        else
+            echo "Error: paru (or yay) not found; cannot install Lean from the Arch User Repository." >&2
+            exit 1
+        fi
+    else
+        if ! command -v lean &>/dev/null; then
+            curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain stable
+            # shellcheck disable=SC109
+            . "${HOME}/.elan/env"
+            hash -r
+        fi
     fi
 fi
 
