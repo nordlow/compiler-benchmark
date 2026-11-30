@@ -664,15 +664,11 @@ fi
 # Lean (lean / elan)
 if should_install "lean" || should_install "elan"; then
     echo ">> Checking Lean..."
-    if [ "$OS" == "arch" ]; then
-        pkg_install lean
-    else
-        if ! command -v lean &>/dev/null; then
-            curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain stable
-            # shellcheck disable=SC109
-            . "${HOME}/.elan/env"
-            hash -r
-        fi
+    if ! command -v lean &>/dev/null; then
+        curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain stable
+        # shellcheck disable=SC109
+        . "${HOME}/.elan/env"
+        hash -r
     fi
 fi
 
