@@ -35,7 +35,7 @@ approaches are most welcome.
   decades ago. As a side-note, DMD compiles itself in debug mode in
   2.5s on this same machine.
 * **TCC Leads Single-Pass C:** The Tiny C Compiler (`tcc`) streams
-  machine code at **3 µs/f**, remaining the undisputed speed champion
+  machine code at **1.4 µs/f**, remaining the undisputed speed champion
   for raw C ingestion.
 * **Modern Systems Throughput:** After D, `C` (Clang) and `Zig` lead the
   ahead-of-time pack at **80–89 µs/f**, with `Odin` (105 µs/f) close
