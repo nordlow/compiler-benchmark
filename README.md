@@ -1,4 +1,4 @@
-# Benchmarking Compilers: DMD D is Fastest at Cold Compilation - By Far!
+# Benchmarking Compilers: DMD D cold compilation is wastly superior.
 
 Benchmarking compilation throughput, peak memory (RSS), and binary
 density across 30+ compilers on massive arithmetic translation
@@ -12,7 +12,7 @@ approaches are most welcome.
 
 * **DMD’s Custom Backend Outperforms by 6×–38× vs. C/C++ (and Up to
   120× Across Systems Languages):** Digital Mars D (`dmd`) achieves
-  **13 µs/function** (`µs/f` in table) (full semantic check + native
+  **9 µs/function** (`µs/f` in table) (full semantic check + native
   codegen + linking), easily outpacing minimalist C compilers like
   `cuik` and `cproc`. Crucially, DMD dramatically outperforms modern
   languages marketed for fast iteration—**even when testing Zig using
@@ -48,7 +48,7 @@ approaches are most welcome.
   actually build templated scalar code faster than non-generic equivalents.
 * **Untyped vs. Typed Speed:** LuaJIT emits bytecode in 3.3 µs/f (5 µs/f
   Total including execution), but performs zero compile-time type
-  verification or linking—making DMD's fully-typed, native-linked 13 µs/f
+  verification or linking—making DMD's fully-typed, native-linked 9 µs/f
   an extraordinary engineering contrast.
 
 ---
@@ -69,7 +69,7 @@ The output on Arch Linux (as of 2026-09) for the sample call
 |          C (clang 23.1.1)          |            80=80+0.20            |       13.7      |      74.3      |       3.3        |          10.0          |       146.1       |
 |          D (ldmd2 1.43.0)          |     82=82+0.21<br>74=74+0.05     |   5.6<br>15.0   |  39.1<br>85.8  |   7.6<br>17.4    |      19.0<br>32.2      |   168.9<br>163.0  |
 |        C++ (clang++ 23.1.1)        |    84=84+0.21<br>112=112+0.10    |   17.4<br>28.6  | 90.6<br>102.6  |    3.6<br>6.1    |      10.1<br>13.0      |   151.1<br>142.2  |
-| Zig (zig 0.18.0-dev.131+41f885830) |     89=89+0.20<br>95=95+0.20     |   22.6<br>24.4  |  88.9<br>97.3  |    4.5<br>5.5    |      9.6<br>12.7       |  1505.6<br>1423.6 |
+| Zig (zig 0.18.0-dev.131+41f885830) | 55.9=55.8+0.10<br>87.0=86.9+0.10 |   12.6<br>16.1  |  84.7<br>89.8  |    4.5<br>5.5    |      9.6<br>12.7       |  1505.6<br>1423.6 |
 | Odin (odin dev-2026-10:84bc3fc21)  |    105=105+0.10<br>99=99+0.05    |   14.6<br>23.1  |      N/A       |   15.9<br>29.9   |      34.1<br>51.5      |   112.6<br>132.7  |
 |           C3 (c3c 0.8.5)           |   122=122+0.21<br>208=208+0.19   |   15.6<br>86.8  | 121.9<br>210.2 |    6.2<br>7.7    |      17.9<br>23.0      |   338.8<br>418.5  |
 |         Pascal (fpc 3.2.2)         |           128=128+0.20           |       96.9      |     100.3      |       17.9       |          24.5          |        68.8       |
