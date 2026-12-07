@@ -86,7 +86,7 @@ The output on Arch Linux (as of 2026-09) for the sample call
 |          Nim (nim 2.2.12)          |   661=661+0.21<br>542=541+0.20   |  83.7<br>124.6  |      N/A       |   7.6<br>15.3    | 43.2<br>sampling error |   178.0<br>181.4  |
 |    Pony (ponyc 0.72.1-de5eddd)     |           903=903+0.0            |      586.7      |      N/A       |      198.2       |         281.5          |       804.8       |
 |         Ada (gnat 16.2.1)          |           957=957+0.41           |       32.3      |      N/A       |       19.8       |          51.7          |       263.0       |
-|       Zerolang (zero 0.3.4)        | 1061.9=1061.5+0.45<br>543.1=542.6+0.45 | 1372.4<br>535.4 | N/A | 26.2<br>21.6 | 27.2<br>21.6 | 80.4<br>1.7 |
+|       Zerolang (zero 0.3.4)        | 1037.6=1037.1+0.45<br>541.9=541.4+0.46 | 1336.1<br>555.9 | N/A | 26.4<br>20.5 | 26.2<br>21.6 | 80.4<br>1.7 |
 |     Fortran (gfortran 16.2.1)      |          1076=1076+0.20          |      566.3      |     1081.2     |       22.0       |          37.7          |       140.8       |
 |         Swift (swiftc 6.4)         | 1167=1167+0.82<br>2175=2175+0.82 | 621.9<br>1272.8 |      N/A       |   33.4<br>36.6   |      60.2<br>75.1      |   208.5<br>531.3  |
 |          Goose (goose)             | 1873=1822+51.2<br>1882=1831+51.4 | 163.5<br>150.3 |      N/A       |   15.2<br>15.5   |     1690.2<br>1678.4   |   2476.5<br>2476.5  |
@@ -202,6 +202,7 @@ Output](#understanding-metrics-and-table-output)).
 | [Rust](https://www.rust-lang.org/) | `rustc` | check, build | ✓ | 2 |
 | [Swift](https://swift.org/) | `swiftc` | check, build | ✓ | 2 |
 | [V](https://vlang.io/) | `v` | check, build | ✓ | 2 |
+| [Zerolang](https://zerolang.ai/) | `zero` | check, build | ✓ | 2 |
 | [Zig](https://ziglang.org/) | `zig` | ast-check, check, compile, build | ✓ | 2 |
 
 ### Managed, VM, JIT & Other Language Toolchains (Tier 3)
