@@ -14,7 +14,7 @@ show_help() {
     echo "  --help              Show this help message."
     echo ""
     echo "Available Language Keys:"
-    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean"
+    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean, zerolang"
     echo ""
     echo "Examples:"
     echo "  $0 --languages=all"
@@ -683,3 +683,15 @@ if should_install "lean" || should_install "elan"; then
     fi
 fi
 
+
+# Zerolang (zero)
+if should_install "zerolang" || should_install "zero"; then
+    echo ">> Checking Zerolang..."
+    if [ "$OS" == "arch" ] && command -v paru &>/dev/null && paru -S --needed zerolang; then
+        echo ">> Zerolang installed via paru."
+    else
+        curl -fsSL https://zerolang.ai/install.sh | bash
+        export PATH="$HOME/.zero/bin:$PATH"
+    fi
+    zero --version
+fi
