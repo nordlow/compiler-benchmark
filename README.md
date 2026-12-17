@@ -89,6 +89,7 @@ The output on Arch Linux (as of 2026-09) for the sample call
 |       Zerolang (zero 0.3.4)        | 1036.6=1036.1+0.46<br>553.5=553.0+0.44 | 1365.9<br>554.6 |      N/A       |   27.2<br>21.6   |      27.2<br>21.6      |    80.4<br>1.7    |
 |     Fortran (gfortran 16.2.1)      |             1076=1076+0.20             |      566.3      |     1081.2     |       22.0       |          37.7          |       140.8       |
 |         Swift (swiftc 6.4)         |    1167=1167+0.82<br>2175=2175+0.82    | 621.9<br>1272.8 |      N/A       |   33.4<br>36.6   |      60.2<br>75.1      |  208.5<br>531.3   |
+|          Zed (zedc 0.1.0)          |           1182.2=1182.1+0.04           |      232.4      |      N/A       |       21.1       |          32.3          |       64.4        |
 |           Goose (goose)            |    1873=1822+51.2<br>1882=1831+51.4    | 163.5<br>150.3  |      N/A       |   15.2<br>15.5   |    1690.2<br>1678.4    | 2476.5<br>2476.5  |
 |         Lean (lean 4.36.0)         |          41750.2=41750.2+0.0           |     41404.8     |      N/A       |     118487.0     |        118451.2        |        N/A        |
 
@@ -203,6 +204,7 @@ Output](#understanding-metrics-and-table-output)).
 | [Swift](https://swift.org/) | `swiftc` | check, build | ✓ | 2 |
 | [V](https://vlang.io/) | `v` | check, build | ✓ | 2 |
 | [Zerolang](https://zerolang.ai/) | `zero` | check, build | ✓ | 2 |
+| [Zed](https://github.com/ZedPL/zedc) | `zedc` | check, build | – | 2 |
 | [Zig](https://ziglang.org/) | `zig` | ast-check, check, compile, build | ✓ | 2 |
 
 ### Managed, VM, JIT & Other Language Toolchains (Tier 3)

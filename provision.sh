@@ -14,7 +14,7 @@ show_help() {
     echo "  --help              Show this help message."
     echo ""
     echo "Available Language Keys:"
-    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean, zerolang"
+    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean, zerolang, zed"
     echo ""
     echo "Examples:"
     echo "  $0 --languages=all"
@@ -694,4 +694,19 @@ if should_install "zerolang" || should_install "zero"; then
         export PATH="$HOME/.zero/bin:$PATH"
     fi
     zero --version
+fi
+
+# Zed (zed / zedc)
+if should_install "zed" || should_install "zedc"; then
+    echo ">> Checking Zed compiler (zedc)..."
+    ZED_DIR="${INSTALL_DIR}/zedc"
+    if [ ! -d "$ZED_DIR" ]; then
+        git clone https://github.com/ZedPL/zedc.git "$ZED_DIR"
+    else
+        git -C "$ZED_DIR" pull --ff-only || true
+    fi
+    echo ">> Building zedc release in $ZED_DIR..."
+    cargo build --manifest-path "$ZED_DIR/Cargo.toml" --release
+    ln -sf "$ZED_DIR/target/release/zedc" "${BIN_DIR}/zedc"
+    zedc --version
 fi
