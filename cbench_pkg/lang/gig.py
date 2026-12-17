@@ -22,19 +22,6 @@ from ..types import (
 )
 from ..version import get_compiler_version, resolve_compiler_path
 
-GIG_MAX_TOTAL_FUNCS = 2_500
-GIG_CAPPED_DIM = 50
-
-
-def _gig_limits(args: argparse.Namespace) -> list[str]:
-    if args.function_count * args.function_depth > GIG_MAX_TOTAL_FUNCS:
-        msg = (f"Warning: Capping Gig function count/depth from {args.function_count}x{args.function_depth} "
-               f"to {GIG_CAPPED_DIM}x{GIG_CAPPED_DIM} due to compilation scaling and cache limits")
-        args.function_count = GIG_CAPPED_DIM
-        args.function_depth = GIG_CAPPED_DIM
-        return [msg]
-    return []
-
 
 def bm_Gig(results: Results, code_paths, args: argparse.Namespace, op: str, templated: bool):
     lang = 'Gig'
@@ -104,7 +91,6 @@ register_language(LangSupport(
     aliases=('gig',),
     tier=2,
     out_binary=DEFAULT_PROGRAM_NAME,
-    limit_args=_gig_limits,
     versions=[VersionSpec(('gig',), ['version'])],
     func_emitter=make_func_emitter(
         define=lambda fname, typ, expr, t: (
