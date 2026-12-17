@@ -54,9 +54,18 @@ def resolve_compiler_path(args, lang: str, cexe_name: str):
     except KeyError:
         pass
     cexe_path = which(cexe_name, path=args.path)
+    if not cexe_path and args.path and os.path.isdir(args.path):
+        candidate = os.path.join(args.path, cexe_name)
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            cexe_path = candidate
     if not cexe_path and cexe_name == 'zedc':
         home_local_zed = os.path.expanduser('~/.local/zedc/target/release/zedc')
         for candidate in ['../zedc/target/release/zedc', '../zedc/target/debug/zedc', home_local_zed, 'zedc']:
+            if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+                return os.path.abspath(candidate)
+    if not cexe_path and cexe_name == 'gig':
+        home_local_gig = os.path.expanduser('~/.local/gig/zig-out/bin/gig')
+        for candidate in ['../gig/zig-out/bin/gig', home_local_gig, 'gig']:
             if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
                 return os.path.abspath(candidate)
     return cexe_path

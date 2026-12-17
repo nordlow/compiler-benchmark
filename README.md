@@ -204,6 +204,7 @@ Output](#understanding-metrics-and-table-output)).
 | [Swift](https://swift.org/) | `swiftc` | check, build | ✓ | 2 |
 | [V](https://vlang.io/) | `v` | check, build | ✓ | 2 |
 | [Zerolang](https://zerolang.ai/) | `zero` | check, build | ✓ | 2 |
+| [Gig](https://gig-lang.org/) | `gig` | check, build | ✓ | 2 |
 | [Zed](https://github.com/ZedPL/zedc) | `zedc` | check, build | – | 2 |
 | [Zig](https://ziglang.org/) | `zig` | ast-check, check, compile, build | ✓ | 2 |
 

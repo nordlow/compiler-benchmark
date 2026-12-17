@@ -11,3 +11,4 @@
 - When support for a new language, say `$LANG`, is added, make
   sure `$LANG` is covered fully in `README.md`. This includes
   copying the output from the call `./cbench --languages=$LANG`.
+- **Gig Language**: Build Gig in release mode (`-Doptimize=safe`) in `provision.sh` for fair benchmark comparison.

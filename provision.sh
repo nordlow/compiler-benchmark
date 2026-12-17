@@ -14,7 +14,7 @@ show_help() {
     echo "  --help              Show this help message."
     echo ""
     echo "Available Language Keys:"
-    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean, zerolang, zed"
+    echo "  gcc, llvm, csharp, dmd, rust, nim, c3, vlang, zig, circle, swift, vox, cproc, cuik, pareas, crystal, fpc, ghc, fortran, hare, odin, scheme, pony, typescript, dart, sbcl, guile, roc, fsharp, kotlin, clojure, forth, goose, moonbit, znx, lean, zerolang, zed, gig"
     echo ""
     echo "Examples:"
     echo "  $0 --languages=all"
@@ -709,4 +709,23 @@ if should_install "zed" || should_install "zedc"; then
     cargo build --manifest-path "$ZED_DIR/Cargo.toml" --release
     ln -sf "$ZED_DIR/target/release/zedc" "${BIN_DIR}/zedc"
     zedc --version
+fi
+
+# Gig (gig)
+if should_install "gig"; then
+    echo ">> Checking Gig compiler..."
+    GIG_DIR="${INSTALL_DIR}/gig"
+    if [ ! -d "$GIG_DIR" ]; then
+        git clone https://github.com/UBIDECO/gig.git "$GIG_DIR"
+    else
+        git -C "$GIG_DIR" pull --ff-only || true
+    fi
+    echo ">> Building gig in $GIG_DIR (release mode)..."
+    (
+        cd "$GIG_DIR"
+        zig build -Dno-lib -Doptimize=safe -Dstrip=true
+        zig build test-gig -Dno-lib -Doptimize=safe -Dstrip=true
+    )
+    ln -sf "$GIG_DIR/zig-out/bin/gig" "${BIN_DIR}/gig"
+    gig --version
 fi

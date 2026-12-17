@@ -129,6 +129,21 @@ class SmokeIntegrationTestCase(unittest.TestCase):
         self.assertEqual(tuple(spec.aliases), ('lean4',))
         self.assertEqual(spec.tier, 2)
 
+    def test_gig_language_support(self):
+        """Test Gig language support."""
+        import cbench_pkg.types
+        import cbench_pkg.cli  # noqa: F401
+        spec = cbench_pkg.types.lang_support('Gig')
+        self.assertEqual(str(spec.name), 'Gig')
+        self.assertEqual([str(e) for e in spec.exes], ['gig'])
+        self.assertEqual(str(spec.extension), 'gig')
+        self.assertEqual(str(spec.int_type), 'u64')
+        self.assertIn('check', spec.ops)
+        self.assertIn('build', spec.ops)
+        self.assertEqual(tuple(spec.templated_variants), (False, True))
+        self.assertEqual(tuple(spec.aliases), ('gig',))
+        self.assertEqual(spec.tier, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
